@@ -1,0 +1,136 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store#######################################
+# Node / React
+#######################################
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+
+# Local environment files
+*.local
+.env
+.env.local
+.env.development.local
+.env.production.local
+.env.test.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+#######################################
+# Python
+#######################################
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.dylib
+__pycache__
+*.pytest_cache
+*.pyc
+
+# Virtual environments
+.env/
+venv/
+venv*/
+.venv/
+
+# Python build
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+reports/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+
+# Django / Flask / FastAPI
+*.sqlite3
+instance/
+db.sqlite3
+migrations/
+
+#######################################
+# OS Files
+#######################################
+.DS_Store
+Thumbs.db
+
+#######################################
+# IDEs & Editors
+#######################################
+.vscode/
+!.vscode/extensions.json
+.next/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+#######################################
+# Documentation (optional)
+#######################################
+# Ignore markdown if needed
+# *.md
+
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.md
+*.pyc
+*.gz
+*.gz.old
+.next\
