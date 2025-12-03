@@ -94,6 +94,35 @@ export default function LandingPage() {
                 <div className="absolute left-0 top-0 -z-10 h-[400px] w-[400px] rounded-full bg-orange-400 opacity-10 blur-[120px]"></div>
                 <div className="absolute right-0 top-20 -z-10 h-[350px] w-[350px] rounded-full bg-cyan-400 opacity-10 blur-[120px]"></div>
 
+                {/* Animated Flying Mails */}
+                <div className="absolute inset-0 overflow-hidden pointer-events-none -z-5">
+                    {[...Array(15)].map((_, i) => {
+                        const sizes = ['w-3 h-3', 'w-4 h-4', 'w-5 h-5', 'w-6 h-6', 'w-7 h-7', 'w-8 h-8', 'w-10 h-10'];
+                        const colors = ['#f97316', '#0ea5e9', '#f59e0b', '#ec4899', '#8b5cf6'];
+                        const opacities = [0.1, 0.15, 0.2, 0.25, 0.3];
+
+                        return (
+                            <div
+                                key={i}
+                                className="absolute animate-float-mail"
+                                style={{
+                                    left: `${(i * 7) % 100}%`,
+                                    animationDelay: `${i * 1.2}s`,
+                                    animationDuration: `${12 + (i % 8) * 2}s`,
+                                }}
+                            >
+                                <Mail
+                                    className={sizes[i % sizes.length]}
+                                    style={{
+                                        opacity: opacities[i % opacities.length],
+                                        color: colors[i % colors.length],
+                                    }}
+                                />
+                            </div>
+                        );
+                    })}
+                </div>
+
                 <div className="max-w-7xl mx-auto px-6 relative z-10">
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
                         {/* Left Column - Content */}
