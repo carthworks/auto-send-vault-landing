@@ -14,7 +14,10 @@ import {
     Zap,
     ArrowRight,
     XCircle,
-    Check
+    Check,
+    X,
+    Quote,
+    Star
 } from "lucide-react";
 import {
     Button,
@@ -34,6 +37,7 @@ export default function LandingPage() {
     const [name, setName] = useState("");
     const [message, setMessage] = useState("");
     const [submitted, setSubmitted] = useState(false);
+    const [showVideoModal, setShowVideoModal] = useState(false);
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
@@ -115,7 +119,7 @@ export default function LandingPage() {
                                     <ArrowRight className="w-5 h-5 mr-2" />
                                     Start your backup plan
                                 </Button>
-                                <Button size="lg" variant="outline" className="h-14 px-8 text-base border-slate-300 hover:bg-orange-50 hover:text-orange-600 hover:border-orange-300">
+                                <Button size="lg" variant="outline" onClick={() => setShowVideoModal(true)} className="h-14 px-8 text-base border-slate-300 hover:bg-orange-50 hover:text-orange-600 hover:border-orange-300">
                                     <Play className="w-4 h-4 mr-2 fill-current" /> Watch demo
                                 </Button>
                             </div>
@@ -446,6 +450,261 @@ export default function LandingPage() {
                     </div>
                 </div>
             </section>
+
+            {/* Use Cases / Social Proof */}
+            <section className="py-24 bg-slate-50">
+                <div className="max-w-7xl mx-auto px-6">
+                    <div className="text-center mb-16">
+                        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Who uses AutoSend Vault?</h2>
+                        <p className="text-lg text-slate-600">Creators who value consistency over perfection</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-8">
+                        {/* Use Case 1 */}
+                        <Card className="border-none shadow-lg hover:shadow-xl transition-all">
+                            <CardContent className="p-8">
+                                <div className="flex items-center gap-4 mb-6">
+                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white font-bold text-lg">
+                                        S
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-slate-900">Sarah K.</h4>
+                                        <p className="text-sm text-slate-500">Newsletter Creator</p>
+                                    </div>
+                                </div>
+                                <div className="flex gap-1 mb-4">
+                                    {[...Array(5)].map((_, i) => (
+                                        <Star key={i} className="w-4 h-4 fill-orange-400 text-orange-400" />
+                                    ))}
+                                </div>
+                                <Quote className="w-8 h-8 text-orange-200 mb-3" />
+                                <p className="text-slate-700 leading-relaxed">
+                                    "I travel for work constantly. AutoSend Vault keeps my weekly newsletter running even when I'm on a plane. My subscribers have no idea!"
+                                </p>
+                            </CardContent>
+                        </Card>
+
+                        {/* Use Case 2 */}
+                        <Card className="border-none shadow-lg hover:shadow-xl transition-all">
+                            <CardContent className="p-8">
+                                <div className="flex items-center gap-4 mb-6">
+                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center text-white font-bold text-lg">
+                                        M
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-slate-900">Mike T.</h4>
+                                        <p className="text-sm text-slate-500">SaaS Founder</p>
+                                    </div>
+                                </div>
+                                <div className="flex gap-1 mb-4">
+                                    {[...Array(5)].map((_, i) => (
+                                        <Star key={i} className="w-4 h-4 fill-cyan-400 text-cyan-400" />
+                                    ))}
+                                </div>
+                                <Quote className="w-8 h-8 text-cyan-200 mb-3" />
+                                <p className="text-slate-700 leading-relaxed">
+                                    "Some weeks I'm slammed with product launches. Having a bank of evergreen content means my audience still gets value. Game changer."
+                                </p>
+                            </CardContent>
+                        </Card>
+
+                        {/* Use Case 3 */}
+                        <Card className="border-none shadow-lg hover:shadow-xl transition-all">
+                            <CardContent className="p-8">
+                                <div className="flex items-center gap-4 mb-6">
+                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white font-bold text-lg">
+                                        L
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-slate-900">Lisa R.</h4>
+                                        <p className="text-sm text-slate-500">Content Strategist</p>
+                                    </div>
+                                </div>
+                                <div className="flex gap-1 mb-4">
+                                    {[...Array(5)].map((_, i) => (
+                                        <Star key={i} className="w-4 h-4 fill-emerald-400 text-emerald-400" />
+                                    ))}
+                                </div>
+                                <Quote className="w-8 h-8 text-emerald-200 mb-3" />
+                                <p className="text-slate-700 leading-relaxed">
+                                    "I manage 5 client newsletters. AutoSend Vault is my safety net. I write ahead when inspired, and it handles the rest automatically."
+                                </p>
+                            </CardContent>
+                        </Card>
+                    </div>
+                </div>
+            </section>
+
+            {/* Pricing */}
+            <section id="pricing" className="py-24 bg-white">
+                <div className="max-w-7xl mx-auto px-6">
+                    <div className="text-center mb-16">
+                        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Simple, transparent pricing</h2>
+                        <p className="text-lg text-slate-600">Choose the plan that fits your publishing schedule</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                        {/* Starter Plan */}
+                        <Card className="border-2 border-slate-200 hover:border-orange-300 transition-all hover:shadow-xl">
+                            <CardHeader className="text-center pb-8">
+                                <CardTitle className="text-2xl mb-2">Starter</CardTitle>
+                                <div className="mt-4">
+                                    <span className="text-5xl font-bold text-slate-900">$9</span>
+                                    <span className="text-slate-500">/month</span>
+                                </div>
+                                <p className="text-sm text-slate-600 mt-2">Perfect for solo creators</p>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                                <ul className="space-y-3">
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">50 evergreen emails</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">1 subscriber group</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">Basic analytics</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">Email support</span>
+                                    </li>
+                                </ul>
+                                <Button className="w-full mt-6 bg-slate-700 hover:bg-slate-800">
+                                    Start Free Trial
+                                </Button>
+                            </CardContent>
+                        </Card>
+
+                        {/* Pro Plan - Highlighted */}
+                        <Card className="border-2 border-orange-500 relative hover:shadow-2xl transition-all scale-105">
+                            <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                                <Badge className="bg-gradient-to-r from-orange-500 to-orange-600 text-white px-4 py-1">
+                                    Most Popular
+                                </Badge>
+                            </div>
+                            <CardHeader className="text-center pb-8 pt-8">
+                                <CardTitle className="text-2xl mb-2">Pro</CardTitle>
+                                <div className="mt-4">
+                                    <span className="text-5xl font-bold bg-gradient-to-r from-orange-600 to-cyan-600 bg-clip-text text-transparent">$29</span>
+                                    <span className="text-slate-500">/month</span>
+                                </div>
+                                <p className="text-sm text-slate-600 mt-2">For serious publishers</p>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                                <ul className="space-y-3">
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700"><strong>Unlimited</strong> evergreen emails</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700"><strong>Unlimited</strong> subscriber groups</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">Advanced analytics & heatmap</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">Priority support</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">API access</span>
+                                    </li>
+                                </ul>
+                                <Button className="w-full mt-6 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-lg shadow-orange-200">
+                                    Start Free Trial
+                                </Button>
+                            </CardContent>
+                        </Card>
+
+                        {/* Agency Plan */}
+                        <Card className="border-2 border-slate-200 hover:border-cyan-300 transition-all hover:shadow-xl">
+                            <CardHeader className="text-center pb-8">
+                                <CardTitle className="text-2xl mb-2">Agency</CardTitle>
+                                <div className="mt-4">
+                                    <span className="text-5xl font-bold text-slate-900">$99</span>
+                                    <span className="text-slate-500">/month</span>
+                                </div>
+                                <p className="text-sm text-slate-600 mt-2">For teams & agencies</p>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                                <ul className="space-y-3">
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-cyan-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">Everything in Pro</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-cyan-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">5 team seats</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-cyan-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">Client management</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-cyan-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">White-label options</span>
+                                    </li>
+                                    <li className="flex items-start gap-3">
+                                        <CheckCircle className="w-5 h-5 text-cyan-600 flex-shrink-0 mt-0.5" />
+                                        <span className="text-slate-700">Dedicated support</span>
+                                    </li>
+                                </ul>
+                                <Button className="w-full mt-6 bg-cyan-600 hover:bg-cyan-700">
+                                    Contact Sales
+                                </Button>
+                            </CardContent>
+                        </Card>
+                    </div>
+
+                    <p className="text-center text-slate-500 mt-12">
+                        All plans include a <strong className="text-slate-700">14-day free trial</strong>. No credit card required.
+                    </p>
+                </div>
+            </section>
+
+            {/* Video Modal */}
+            {showVideoModal && (
+                <div
+                    className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+                    onClick={() => setShowVideoModal(false)}
+                >
+                    <div
+                        className="relative w-full max-w-4xl bg-slate-900 rounded-2xl overflow-hidden shadow-2xl"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button
+                            onClick={() => setShowVideoModal(false)}
+                            className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur flex items-center justify-center transition-all hover:scale-110"
+                        >
+                            <X className="w-5 h-5 text-white" />
+                        </button>
+
+                        <div className="aspect-video bg-slate-800 flex items-center justify-center">
+                            {/* Replace with actual video embed */}
+                            <div className="text-center p-12">
+                                <Play className="w-20 h-20 text-orange-500 mx-auto mb-6" />
+                                <h3 className="text-2xl font-bold text-white mb-3">Demo Video</h3>
+                                <p className="text-slate-400 mb-6">See how AutoSend Vault works in 2 minutes</p>
+                                {/* Embed YouTube or Vimeo video here */}
+                                <iframe
+                                    className="w-full aspect-video rounded-lg"
+                                    src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                                    title="AutoSend Vault Demo"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowFullScreen
+                                ></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* CTA / Contact */}
             <section id="cta" className="py-24 bg-slate-900 text-white relative overflow-hidden">
