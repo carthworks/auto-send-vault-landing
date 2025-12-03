@@ -122,14 +122,14 @@ Thumbs.db
 # Documentation (optional)
 #######################################
 # Ignore markdown if needed
-# *.md
+# 
 
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-*.md
+
 *.pyc
 *.gz
 *.gz.old
