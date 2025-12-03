@@ -57,59 +57,132 @@ export default function LandingPage() {
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+        <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-orange-100 selection:text-orange-900">
             {/* Header */}
             <header className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
                 <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <div className="bg-indigo-600 p-1.5 rounded-lg">
+                        <div className="bg-gradient-to-br from-orange-500 to-orange-600 p-1.5 rounded-lg shadow-lg shadow-orange-200">
                             <Mail className="w-5 h-5 text-white" />
                         </div>
                         <span className="text-xl font-bold tracking-tight text-slate-900">AutoSend Vault</span>
                     </div>
 
                     <nav className="hidden md:flex items-center gap-8">
-                        <a href="#problem" className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">The Problem</a>
-                        <a href="#features" className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">Features</a>
-                        <a href="#how-it-works" className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">How It Works</a>
-                        <a href="#pricing" className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">Pricing</a>
+                        <a href="#problem" className="text-sm font-medium text-slate-600 hover:text-orange-600 transition">The Problem</a>
+                        <a href="#features" className="text-sm font-medium text-slate-600 hover:text-orange-600 transition">Features</a>
+                        <a href="#how-it-works" className="text-sm font-medium text-slate-600 hover:text-orange-600 transition">How It Works</a>
+                        <a href="#pricing" className="text-sm font-medium text-slate-600 hover:text-orange-600 transition">Pricing</a>
                     </nav>
 
                     <div className="flex items-center gap-4">
-                        <a href="/login" className="text-sm font-medium text-slate-600 hover:text-indigo-600 hidden sm:block">Log in</a>
-                        <Button asChild className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-200">
+                        <a href="/login" className="text-sm font-medium text-slate-600 hover:text-orange-600 hidden sm:block">Log in</a>
+                        <Button asChild className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg shadow-orange-200">
                             <a href="#cta">Start Free Trial</a>
                         </Button>
                     </div>
                 </div>
             </header>
 
-            {/* Hero */}
-            <section className="relative pt-20 pb-32 overflow-hidden">
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-                <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-indigo-400 opacity-20 blur-[100px]"></div>
+            {/* Hero - Two Column Layout */}
+            <section className="relative pt-20 pb-24 overflow-hidden bg-gradient-to-br from-orange-50 via-white to-cyan-50">
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+                <div className="absolute left-0 top-0 -z-10 h-[400px] w-[400px] rounded-full bg-orange-400 opacity-10 blur-[120px]"></div>
+                <div className="absolute right-0 top-20 -z-10 h-[350px] w-[350px] rounded-full bg-cyan-400 opacity-10 blur-[120px]"></div>
 
-                <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
-                    <Badge variant="secondary" className="mb-6 px-4 py-1.5 text-sm font-medium bg-indigo-50 text-indigo-700 border-indigo-100">
-                        🔥 Never break your newsletter streak again
-                    </Badge>
+                <div className="max-w-7xl mx-auto px-6 relative z-10">
+                    <div className="grid lg:grid-cols-2 gap-12 items-center">
+                        {/* Left Column - Content */}
+                        <div className="space-y-8">
+                            <Badge variant="secondary" className="inline-flex items-center gap-2 px-4 py-1.5 text-sm font-medium bg-gradient-to-r from-orange-50 to-orange-100 text-orange-700 border-orange-200">
+                                <Zap className="w-4 h-4" />
+                                Never break your newsletter streak again
+                            </Badge>
 
-                    <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 mb-8 leading-tight">
-                        Your backup plan for <br className="hidden md:block" />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">consistent publishing</span>
-                    </h1>
+                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+                                Your backup plan for{" "}
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-orange-600 to-cyan-600">
+                                    consistent publishing
+                                </span>
+                            </h1>
 
-                    <p className="text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        A multi-user SaaS app that automatically sends "evergreen" emails when you fail to write a fresh one. Your schedule never breaks, and your subscribers never notice.
-                    </p>
+                            <p className="text-xl text-slate-600 leading-relaxed">
+                                A multi-user SaaS app that automatically sends "evergreen" emails when you fail to write a fresh one. Your schedule never breaks, and your subscribers never notice.
+                            </p>
 
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Button size="lg" className="h-12 px-8 text-base bg-indigo-600 hover:bg-indigo-700 shadow-xl shadow-indigo-200/50 transition-all hover:scale-105">
-                            Start your backup plan
-                        </Button>
-                        <Button size="lg" variant="outline" className="h-12 px-8 text-base border-slate-200 hover:bg-slate-50 hover:text-indigo-600">
-                            <Play className="w-4 h-4 mr-2 fill-current" /> Watch how it works
-                        </Button>
+                            <div className="flex flex-col sm:flex-row items-start gap-4 pt-4">
+                                <Button size="lg" className="h-14 px-8 text-base bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-xl shadow-orange-200/50 transition-all hover:scale-105">
+                                    <ArrowRight className="w-5 h-5 mr-2" />
+                                    Start your backup plan
+                                </Button>
+                                <Button size="lg" variant="outline" className="h-14 px-8 text-base border-slate-300 hover:bg-orange-50 hover:text-orange-600 hover:border-orange-300">
+                                    <Play className="w-4 h-4 mr-2 fill-current" /> Watch demo
+                                </Button>
+                            </div>
+
+                            {/* Trust indicators */}
+                            <div className="flex items-center gap-6 pt-4 text-sm text-slate-600">
+                                <div className="flex items-center gap-2">
+                                    <CheckCircle className="w-5 h-5 text-green-600" />
+                                    <span>No credit card</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <CheckCircle className="w-5 h-5 text-green-600" />
+                                    <span>Free templates</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <CheckCircle className="w-5 h-5 text-green-600" />
+                                    <span>Setup in 5 min</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Right Column - Visual Card */}
+                        <div className="relative">
+                            <div className="absolute -inset-4 bg-gradient-to-r from-orange-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl"></div>
+                            <Card className="relative border-none shadow-2xl bg-white/80 backdrop-blur">
+                                <CardHeader className="pb-4">
+                                    <div className="flex items-center gap-3 mb-2">
+                                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
+                                            <Mail className="w-5 h-5 text-white" />
+                                        </div>
+                                        <div>
+                                            <CardTitle className="text-lg">Quick Start</CardTitle>
+                                            <CardDescription className="text-xs">See how it works</CardDescription>
+                                        </div>
+                                    </div>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <div className="space-y-3">
+                                        <div className="flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200">
+                                            <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white font-bold text-sm">1</div>
+                                            <span className="text-sm font-medium text-slate-700">Write evergreen emails</span>
+                                        </div>
+                                        <div className="flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-cyan-50 to-blue-50 border border-cyan-200">
+                                            <div className="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center text-white font-bold text-sm">2</div>
+                                            <span className="text-sm font-medium text-slate-700">Set your schedule</span>
+                                        </div>
+                                        <div className="flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200">
+                                            <div className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-sm">3</div>
+                                            <span className="text-sm font-medium text-slate-700">We handle the rest</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="pt-4 border-t">
+                                        <p className="text-xs text-center text-slate-500 mb-3">Join the waitlist</p>
+                                        <div className="flex gap-2">
+                                            <Input
+                                                placeholder="your@email.com"
+                                                className="text-sm h-10 border-slate-200 focus:border-orange-400"
+                                            />
+                                            <Button className="h-10 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white whitespace-nowrap">
+                                                Get Access
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -153,7 +226,7 @@ export default function LandingPage() {
                         </div>
 
                         <div className="relative">
-                            <div className="absolute -inset-4 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-2xl opacity-20 blur-2xl"></div>
+                            <div className="absolute -inset-4 bg-gradient-to-r from-orange-500 to-cyan-500 rounded-2xl opacity-20 blur-2xl"></div>
                             <Card className="relative border-slate-200 shadow-2xl">
                                 <CardHeader>
                                     <CardTitle>What is "Evergreen"?</CardTitle>
@@ -206,8 +279,8 @@ export default function LandingPage() {
                         {/* Feature 1 */}
                         <Card className="border-none shadow-md hover:shadow-xl transition-all duration-300">
                             <CardHeader>
-                                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
-                                    <Shield className="w-6 h-6 text-indigo-600" />
+                                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                                    <Shield className="w-6 h-6 text-orange-600" />
                                 </div>
                                 <CardTitle>Multi-User Auth</CardTitle>
                             </CardHeader>
@@ -221,8 +294,8 @@ export default function LandingPage() {
                         {/* Feature 2 */}
                         <Card className="border-none shadow-md hover:shadow-xl transition-all duration-300">
                             <CardHeader>
-                                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                                    <Users className="w-6 h-6 text-blue-600" />
+                                <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center mb-4">
+                                    <Users className="w-6 h-6 text-cyan-600" />
                                 </div>
                                 <CardTitle>Subscriber Groups</CardTitle>
                             </CardHeader>
@@ -251,8 +324,8 @@ export default function LandingPage() {
                         {/* Feature 4 */}
                         <Card className="border-none shadow-md hover:shadow-xl transition-all duration-300">
                             <CardHeader>
-                                <div className="w-12 h-12 bg-violet-100 rounded-lg flex items-center justify-center mb-4">
-                                    <Calendar className="w-6 h-6 text-violet-600" />
+                                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                                    <Calendar className="w-6 h-6 text-blue-600" />
                                 </div>
                                 <CardTitle>Fresh Scheduling</CardTitle>
                             </CardHeader>
@@ -281,8 +354,8 @@ export default function LandingPage() {
                         {/* Feature 6 */}
                         <Card className="border-none shadow-md hover:shadow-xl transition-all duration-300">
                             <CardHeader>
-                                <div className="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mb-4">
-                                    <BarChart3 className="w-6 h-6 text-pink-600" />
+                                <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                                    <BarChart3 className="w-6 h-6 text-amber-600" />
                                 </div>
                                 <CardTitle>Analytics Dashboard</CardTitle>
                             </CardHeader>
@@ -306,7 +379,7 @@ export default function LandingPage() {
 
                     <div className="relative">
                         {/* Connecting Line */}
-                        <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-indigo-100 hidden md:block -translate-x-1/2"></div>
+                        <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-orange-100 hidden md:block -translate-x-1/2"></div>
 
                         <div className="space-y-12 relative">
                             {/* Step 1 */}
@@ -315,7 +388,7 @@ export default function LandingPage() {
                                     <h3 className="text-xl font-bold text-slate-900">Setup Account</h3>
                                     <p className="text-slate-600">Create subscriber groups & import your lists.</p>
                                 </div>
-                                <div className="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold z-10 shrink-0">1</div>
+                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold z-10 shrink-0 shadow-lg shadow-orange-200">1</div>
                                 <div className="flex-1 md:hidden text-center">
                                     <h3 className="text-xl font-bold text-slate-900">Setup Account</h3>
                                     <p className="text-slate-600">Create subscriber groups & import your lists.</p>
@@ -326,7 +399,7 @@ export default function LandingPage() {
                             {/* Step 2 */}
                             <div className="flex flex-col md:flex-row items-center gap-8">
                                 <div className="flex-1 hidden md:block"></div>
-                                <div className="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold z-10 shrink-0">2</div>
+                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500 to-cyan-600 text-white flex items-center justify-center font-bold z-10 shrink-0 shadow-lg shadow-cyan-200">2</div>
                                 <div className="flex-1 md:text-left text-center">
                                     <h3 className="text-xl font-bold text-slate-900">Build Bank</h3>
                                     <p className="text-slate-600">Write evergreen emails & set your schedule.</p>
@@ -339,7 +412,7 @@ export default function LandingPage() {
                                     <h3 className="text-xl font-bold text-slate-900">The Check</h3>
                                     <p className="text-slate-600">At your scheduled time, we check: "Did you write a fresh email?"</p>
                                 </div>
-                                <div className="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold z-10 shrink-0">3</div>
+                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 text-white flex items-center justify-center font-bold z-10 shrink-0 shadow-lg shadow-orange-200">3</div>
                                 <div className="flex-1 md:hidden text-center">
                                     <h3 className="text-xl font-bold text-slate-900">The Check</h3>
                                     <p className="text-slate-600">At your scheduled time, we check: "Did you write a fresh email?"</p>
@@ -361,9 +434,9 @@ export default function LandingPage() {
                                     <span className="text-slate-400 font-bold">OR</span>
                                 </div>
 
-                                <Card className="flex-1 border-indigo-200 bg-indigo-50/50">
+                                <Card className="flex-1 border-orange-200 bg-orange-50/50">
                                     <CardContent className="p-6 text-center">
-                                        <Badge variant="secondary" className="bg-indigo-600 text-white mb-4">NO</Badge>
+                                        <Badge variant="secondary" className="bg-orange-600 text-white mb-4">NO</Badge>
                                         <h4 className="font-bold text-slate-900">We send an evergreen email</h4>
                                         <p className="text-sm text-slate-600 mt-2">Picked randomly from your "Ready" bank.</p>
                                     </CardContent>
@@ -381,36 +454,36 @@ export default function LandingPage() {
                 <div className="max-w-4xl mx-auto px-6 relative z-10">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold mb-6">Start your backup plan today</h2>
-                        <p className="text-indigo-200 text-lg">Join the waitlist and get 5 free evergreen templates.</p>
+                        <p className="text-orange-200 text-lg">Join the waitlist and get 5 free evergreen templates.</p>
                     </div>
 
                     <Card className="bg-white/10 border-white/10 backdrop-blur-sm max-w-md mx-auto">
                         <CardContent className="p-6">
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 <div>
-                                    <Label htmlFor="name" className="text-indigo-100">Name</Label>
+                                    <Label htmlFor="name" className="text-orange-100">Name</Label>
                                     <Input
                                         id="name"
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
                                         placeholder="Your name"
-                                        className="bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-indigo-400"
+                                        className="bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-orange-400"
                                     />
                                 </div>
                                 <div>
-                                    <Label htmlFor="email" className="text-indigo-100">Email</Label>
+                                    <Label htmlFor="email" className="text-orange-100">Email</Label>
                                     <Input
                                         id="email"
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
                                         placeholder="you@company.com"
-                                        className="bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-indigo-400"
+                                        className="bg-white/5 border-white/10 text-white placeholder:text-white/40 focus:border-orange-400"
                                     />
                                 </div>
-                                <Button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold h-11">
+                                <Button type="submit" className="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold h-11">
                                     {submitted ? "You're on the list!" : "Get Early Access"}
                                 </Button>
-                                <p className="text-xs text-center text-indigo-300">No credit card required. Unsubscribe anytime.</p>
+                                <p className="text-xs text-center text-orange-300">No credit card required. Unsubscribe anytime.</p>
                             </form>
                         </CardContent>
                     </Card>
@@ -420,8 +493,8 @@ export default function LandingPage() {
             <footer className="bg-slate-950 py-12 text-slate-400 text-sm">
                 <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
                     <div className="flex items-center gap-2">
-                        <div className="bg-indigo-900/50 p-1.5 rounded-lg">
-                            <Mail className="w-4 h-4 text-indigo-400" />
+                        <div className="bg-gradient-to-br from-orange-500/20 to-orange-600/20 p-1.5 rounded-lg">
+                            <Mail className="w-4 h-4 text-orange-400" />
                         </div>
                         <span className="font-semibold text-slate-200">AutoSend Vault</span>
                     </div>
